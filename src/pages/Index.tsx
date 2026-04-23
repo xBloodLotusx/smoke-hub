@@ -5,6 +5,9 @@ import {
   MapPin, Phone, Mail, Clock, Facebook, Cigarette, Flame,
   Sparkles, Wind, Package, Zap, Star, Users
 } from "lucide-react";
+import EntranceImg from "@/assets/SmokeHubEntrance.jpg";
+import CigarImg from "@/assets/SmokeHubCigars.jpg";
+import GlassImg from "@/assets/SmokeGlass.jpg";
 
 const products = [
   { icon: Wind, title: "Vape Devices & Starter Kits", desc: "From beginner-friendly to advanced mods." },
@@ -82,14 +85,8 @@ const Index = () => {
 
           <div className="lg:col-span-5 relative">
             <div className="aspect-[4/5] rounded-lg border border-border bg-card overflow-hidden relative shadow-glow">
+              <img src={EntranceImg} alt="Lynchburg Smoke Hub entrance" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-transparent to-accent/30" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center space-y-4 p-8">
-                  <Flame className="w-24 h-24 mx-auto text-primary animate-ember rounded-full" />
-                  <p className="font-[Bebas_Neue] text-3xl tracking-widest text-foreground/80">Hero Image</p>
-                  <p className="text-sm text-muted-foreground">Vape culture · Main Street vibes</p>
-                </div>
-              </div>
             </div>
             <div className="absolute -bottom-6 -left-6 bg-card border border-border rounded-lg p-4 shadow-ember hidden md:block">
               <p className="font-[Bebas_Neue] text-2xl text-gradient-ember">809 Main St</p>
@@ -198,61 +195,30 @@ const Index = () => {
         </div>
       </section>
 
-      {/* COMMUNITY */}
-      <section className="py-24 md:py-32 bg-secondary/30 border-y border-border">
+      {/* PREVIEW */}
+      <section id="preview" className="py-24 md:py-32 bg-secondary/30 border-y border-border">
         <div className="container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="flex items-center justify-between mb-12">
             <div className="max-w-2xl">
-              <p className="text-sm uppercase tracking-[0.3em] text-primary mb-4">Community & Socials</p>
-              <h2 className="text-4xl md:text-6xl leading-tight">
-                Always a little <span className="text-gradient-ember">something happening</span>.
-              </h2>
+              <p className="text-sm uppercase tracking-[0.3em] text-primary mb-4">Preview</p>
+              <h2 className="text-4xl md:text-6xl leading-tight">Sneak peek — atmosphere & stock</h2>
             </div>
-            <a
-              href="https://www.facebook.com/LynchburgSmokeHub/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 text-foreground hover:text-primary transition-smooth font-medium"
-            >
-              <Facebook className="w-5 h-5" />
-              Follow on Facebook
-            </a>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5 mb-10">
-            {[
-              { tag: "Spooky Season", title: "Scary Good Deals", desc: "Themed promotions all month long for our Halloween crew." },
-              { tag: "Raffle", title: "Latest Winner Announced", desc: "Congrats to our most recent raffle winner — more drops soon!" },
-              { tag: "New Arrivals", title: "Fresh Stock This Week", desc: "New flavors, glass, and accessories on the shelves now." },
-            ].map((post) => (
-              <Card key={post.title} className="bg-card border-border overflow-hidden group hover:border-primary/50 transition-smooth">
-                <div className="aspect-[4/3] bg-gradient-to-br from-primary/20 to-accent/20 relative flex items-center justify-center border-b border-border">
-                  <p className="text-muted-foreground text-sm">Post Image</p>
-                  <Badge className="absolute top-4 left-4 bg-background/80 backdrop-blur border-border text-foreground">{post.tag}</Badge>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl mb-2 tracking-wide">{post.title}</h3>
-                  <p className="text-muted-foreground text-sm">{post.desc}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
+          <div className="grid md:grid-cols-2 gap-5 mb-10">
+            <Card className="bg-card border-border overflow-hidden group hover:border-primary/50 transition-smooth">
+              <div className="aspect-[4/3] relative">
+                <img src={CigarImg} alt="Cigar selection" className="w-full h-full object-cover" />
+                <div className="absolute bottom-4 left-4 bg-background/80 backdrop-blur border border-border rounded-md px-3 py-1 text-sm">Cigar selection</div>
+              </div>
+            </Card>
 
-          <div className="flex items-center gap-8 justify-center pt-8 border-t border-border">
-            <div className="text-center">
-              <p className="font-[Bebas_Neue] text-4xl text-gradient-ember">76</p>
-              <p className="text-xs uppercase tracking-widest text-muted-foreground">Followers</p>
-            </div>
-            <div className="w-px h-12 bg-border" />
-            <div className="text-center">
-              <p className="font-[Bebas_Neue] text-4xl text-gradient-ember">44</p>
-              <p className="text-xs uppercase tracking-widest text-muted-foreground">Following</p>
-            </div>
-            <div className="w-px h-12 bg-border" />
-            <div className="text-center">
-              <p className="font-[Bebas_Neue] text-4xl text-gradient-ember">1</p>
-              <p className="text-xs uppercase tracking-widest text-muted-foreground">Downtown Shop</p>
-            </div>
+            <Card className="bg-card border-border overflow-hidden group hover:border-primary/50 transition-smooth">
+              <div className="aspect-[4/3] relative">
+                <img src={GlassImg} alt="Glassware highlights" className="w-full h-full object-cover" />
+                <div className="absolute bottom-4 left-4 bg-background/80 backdrop-blur border border-border rounded-md px-3 py-1 text-sm">Glassware highlights</div>
+              </div>
+            </Card>
           </div>
         </div>
       </section>
